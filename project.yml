@@ -1,0 +1,87 @@
+name: HeGuiZhuShou
+options:
+  bundleIdPrefix: com.xingjie
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "15.0"
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    MARKETING_VERSION: "0.5.0"
+    CURRENT_PROJECT_VERSION: "5"
+    CODE_SIGN_STYLE: Automatic
+    CODE_SIGN_IDENTITY: "-"
+    ENABLE_HARDENED_RUNTIME: NO
+  configs:
+    Release:
+      CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
+      ARCHS: "arm64 x86_64"
+      ONLY_ACTIVE_ARCH: NO
+
+targets:
+  HeGuiZhuShou:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: HeGuiZhuShou/Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.xingjie.heguizhushou
+        PRODUCT_NAME: HeGuiZhuShou
+        INFOPLIST_KEY_CFBundleDisplayName: "合规助手"
+        INFOPLIST_KEY_CFBundleName: "合规助手"
+        INFOPLIST_KEY_LSApplicationCategoryType: "public.app-category.business"
+        INFOPLIST_KEY_NSHumanReadableCopyright: "合规助手 · 只读核对与提醒，绝不自动写入任何外部系统"
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: HeGuiZhuShou/Resources/HeGuiZhuShou.entitlements
+        COMBINE_HIDPI_IMAGES: YES
+    info:
+      path: HeGuiZhuShou/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: "合规助手"
+        CFBundleName: "合规助手"
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        LSApplicationCategoryType: "public.app-category.business"
+        NSHumanReadableCopyright: "合规助手 · 只读核对与提醒，绝不自动写入任何外部系统"
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: "JSON 数据文件（只读）"
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes:
+              - public.json
+          - CFBundleTypeName: "Excel 表格文件（只读）"
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes:
+              - org.openxmlformats.spreadsheetml.sheet
+          - CFBundleTypeName: "CSV 表格文件（只读）"
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes:
+              - public.comma-separated-values-text
+    entitlements:
+      path: HeGuiZhuShou/Resources/HeGuiZhuShou.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.files.user-selected.read-only: true
+        com.apple.security.files.bookmarks.app-scope: true
+
+  HeGuiZhuShouTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: HeGuiZhuShouTests
+    dependencies:
+      - target: HeGuiZhuShou
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.xingjie.heguizhushou.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/HeGuiZhuShou.app/Contents/MacOS/HeGuiZhuShou"
+        BUNDLE_LOADER: "$(TEST_HOST)"
